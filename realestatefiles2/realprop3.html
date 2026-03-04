@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate Property</title>
+
+     <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+  <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+}
+
+.navbar {
+    background: #e9ecef;
+    padding: 15px 0;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo .icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.brand {
+    color: #222;
+}
+
+/* Navigation */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #0d6efd;
+}
+
+.nav-links a.active {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+/* Button */
+.btn {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #084298;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        width: 250px;
+        padding: 20px;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-links a {
+        margin-bottom: 15px;
+    }
+
+    .nav-links .btn {
+        width: 100%;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
+   
+    /* Banner */
+    .banner {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(to right, #007BFF, #0056b3);
+      color: #fff;
+    }
+    .banner h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    .banner p {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+    .banner button {
+      background: #fff;
+      color: #007BFF;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .banner button:hover {
+      background: #e6e6e6;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .filter-btn {
+      background: #f1f1f1;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.3s ease;
+    }
+    .filter-btn:hover {
+      background: #ddd;
+    }
+
+    /* Property Grid */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+    .property-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .property-card:hover {
+      transform: translateY(-5px);
+    }
+    .property-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .property-info {
+      padding: 15px;
+    }
+    .property-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #007BFF;
+      margin-bottom: 10px;
+    }
+    .property-details {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      .banner h1 {
+        font-size: 1.8rem;
+      }
+      .banner p {
+        font-size: 0.95rem;
+      }
+      .banner button {
+        width: 100%;
+      }
+    }
+    .footer {
+    background-color: #cfd6e4;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Top Links */
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #222;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #0d6efd;
+}
+
+/* Social Icons */
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: #222;
+    margin: 0 10px;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #0d6efd;
+}
+
+/* Bottom Text */
+.footer-bottom {
+    font-size: 15px;
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .social-icons a {
+        font-size: 18px;
+    }
+}
+  </style>
+<body>
+     <header class="navbar">
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <span class="icon" onclick="openPage('realmain3.html')">▣</span>
+            <span class="brand">FindHome</span>
+        </div>
+        <!-- Navigation -->
+        <nav class="nav-links" id="navLinks">
+            <a href="realhome3.html" class="active">Home</a>
+            <a href="realprop3.html">Properties</a>
+            <a href="realbuy3.html">Buy</a>
+            <a href="realrent3.html">Rent</a>
+            <a href="realagent2.html">Agent</a>
+            <a href="realabout2.html">About</a>
+            <a href="realcontact3.html">Contact</a>
+            <button class="btn" onclick="openPage('realprop3.html')">View Properties</button>
+        </nav>
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger">
+            ☰
+        </div>
+    </div>
+</header>
+
+  <!-- Banner -->
+  <div class="banner">
+    <h1>Ready to Find Your Dream Home?</h1>
+    <p>Get in touch with our team today to start your property search.</p>
+    <button id="contactBtn">Contact Us</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <button class="filter-btn">Location ▼</button>
+    <button class="filter-btn">Price range ▼</button>
+    <button class="filter-btn">Property type ▼</button>
+    <button class="filter-btn">Bedrooms ▼</button>
+    <button class="filter-btn">Sort: Newest ▼</button>
+  </div>
+
+  <!-- Property Grid -->
+  <div class="property-grid">
+    <div class="property-card">
+      <img src="pri3.jpg" alt="Property" onclick="openPage('realpropview3.html')">
+      <div class="property-info">
+        <div class="property-price">$675,000</div>
+        <div class="property-details">2 beds · 2 baths · 1,200 sq ft</div>
+      </div>
+    </div>
+    <div class="property-card">
+      <img src="pri1.jpg" alt="Property">
+      <div class="property-info">
+        <div class="property-price">$850,000</div>
+        <div class="property-details">3 beds · 2 baths · 1,800 sq ft</div>
+      </div>
+    </div>
+    <div class="property-card">
+      <img src="pri2.jpg" alt="Property">
+      <div class="property-info">
+        <div class="property-price">$1,200,000</div>
+        <div class="property-details">4 beds · 3 baths · 2,500 sq ft</div>
+      </div>
+    </div>
+    <div class="property-card">
+      <img src="pri3.jpg" alt="Property">
+      <div class="property-info">
+        <div class="property-price">$950,000</div>
+        <div class="property-details">3 beds · 2 baths · 2,000 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="pri4.jpg" alt="Property">
+      <div class="property-info">
+        <div class="property-price">$950,000</div>
+        <div class="property-details">3 beds · 2 baths · 2,000 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="pri5.jpg" alt="Property">
+      <div class="property-info">
+        <div class="property-price">$950,000</div>
+        <div class="property-details">3 beds · 2 baths · 2,000 sq ft</div>
+      </div>
+    </div>
+
+  <div class="property-card">
+      <img src="pri7.jpg" alt="Property">
+      <div class="property-info">
+        <div class="property-price">$950,000</div>
+        <div class="property-details">3 beds · 2 baths · 2,000 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="pri2.jpg" alt="Property">
+      <div class="property-info">
+        <div class="property-price">$950,000</div>
+        <div class="property-details">3 beds · 2 baths · 2,000 sq ft</div>
+      </div>
+    </div>
+</div>
+
+<!--Footer-->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Top Links -->
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            © 2023 FindHome. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+
+
+  <script>
+    // Contact button interaction
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      alert("Thank you for reaching out! Our team will contact you shortly.");
+    });
+
+    // Property card click interaction
+    document.querySelectorAll(".property-card").forEach(card => {
+      card.addEventListener("click", () => {
+        alert("Opening property details...");
+        // Example: redirect to details page
+        // window.location.href = "/property-details.html";
+      });
+    });
+  </script>
+
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+</body>
+</html>
